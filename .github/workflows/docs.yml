@@ -1,0 +1,93 @@
+name: Documentation
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [v4, v5, v6]
+    env:
+      EDITION: ${{ matrix.edition }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Build the selected Capstone release
+        run: |
+          version=$(jq -r --arg key "$EDITION" '.[$key].tag' versions.json)
+          digest=$(jq -r --arg key "$EDITION" '.[$key].sha256' versions.json)
+          curl -fsSL --retry 3 "https://codeload.github.com/capstone-engine/capstone/tar.gz/refs/tags/$version" -o capstone.tar.gz
+          echo "$digest  capstone.tar.gz" | sha256sum -c -
+          tar -xzf capstone.tar.gz
+          if [ "$EDITION" = v4 ]; then
+            python -m pip install "cmake>=3.21,<4"
+          fi
+          cmake -S "capstone-$version" -B build-core -DCMAKE_BUILD_TYPE=Release \
+            -DCAPSTONE_BUILD_TESTS=OFF -DCAPSTONE_BUILD_LEGACY_TESTS=OFF \
+            -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/capstone"
+          cmake --build build-core --parallel 4
+          cmake --install build-core
+      - name: Check examples and API declarations
+        run: |
+          node scripts/site.mjs prepare "$EDITION"
+          python -m pip install -r "build/$EDITION/docs/public/requirements.txt"
+          cmake -S examples -B "build/$EDITION/bin" -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/capstone"
+          cmake --build "build/$EDITION/bin"
+          export LD_LIBRARY_PATH="$RUNNER_TEMP/capstone/lib"
+          python scripts/check.py "$RUNNER_TEMP/capstone" "$EDITION"
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Build site
+        run: |
+          npm ci
+          npm run build
+          python scripts/check_links.py
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: docs/.vitepress/dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && github.repository == 'kabeor/Capstone-Engine-Documentation'
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

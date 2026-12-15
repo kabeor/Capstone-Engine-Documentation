@@ -1,0 +1,2 @@
+0x1000  3  mov rax, rbx
+0x1003  4  add rax, 5

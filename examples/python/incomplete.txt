@@ -1,0 +1,2 @@
+0x1000  mov rax, rbx
+Undecoded at byte 3: 48 83 c0

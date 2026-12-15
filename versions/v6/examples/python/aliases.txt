@@ -1,0 +1,4 @@
+li a0, 1
+alias details: True, operands: 2
+li a0, 1
+alias details: False, operands: 3

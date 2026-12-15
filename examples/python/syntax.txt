@@ -1,0 +1,2 @@
+add rax, 5
+addq $5, %rax

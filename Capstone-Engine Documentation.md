@@ -1,5 +1,7 @@
 # Capstone-Engine API Documentation
 
+> 本文保留 Capstone 4.0.2 的接口和示例。新版请参阅[中文指南](docs/zh/index.md)或 [English guide](docs/index.md)。
+
 | Version | 4.0.2 |
 | ------- | ----- |
 

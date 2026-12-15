@@ -1,0 +1,6 @@
+mov rax, rbx
+  read: rbx
+  write: rax
+add rax, 5
+  read: rax
+  write: rflags, rax

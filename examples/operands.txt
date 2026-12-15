@@ -1,0 +1,2 @@
+mov rax, qword ptr [rip + 0x10]
+8 bytes at 0x1017

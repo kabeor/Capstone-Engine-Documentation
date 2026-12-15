@@ -1,0 +1,59 @@
+:root {
+  --vp-c-brand-1: #00678a;
+  --vp-c-brand-2: #00789a;
+  --vp-c-brand-3: #005673;
+  --vp-c-brand-soft: rgba(0, 115, 148, 0.1);
+}
+
+.dark {
+  --vp-c-brand-1: #71d2ef;
+  --vp-c-brand-2: #9adef3;
+  --vp-c-brand-3: #00789a;
+  --vp-c-brand-soft: rgba(113, 210, 239, 0.12);
+}
+
+:lang(zh-CN) .vp-doc p {
+  line-height: 1.9;
+}
+
+.vp-doc :is(h2, h3) code {
+  font-size: 0.9em;
+}
+
+/* Keep a field's name, type and explanation together on narrow screens. */
+@media (max-width: 640px) {
+  .vp-doc[class*="_python_"] table,
+  .vp-doc[class*="_api_"] table {
+    overflow-wrap: anywhere;
+  }
+
+  :is(.vp-doc[class*="_api_"] table:has(th:nth-child(3)), .vp-doc[class*="_python_"] table) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  :is(.vp-doc[class*="_api_"] table:has(th:nth-child(3)), .vp-doc[class*="_python_"] table) tbody {
+    display: block;
+  }
+
+  :is(.vp-doc[class*="_api_"] tr:has(td:nth-child(3)), .vp-doc[class*="_python_"] tbody tr) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    padding: 12px;
+  }
+
+  :is(.vp-doc[class*="_api_"] tr:has(td:nth-child(3)), .vp-doc[class*="_python_"] tbody tr) td {
+    border: 0;
+    padding: 0;
+  }
+
+  .vp-doc[class*="_python_"] td:last-child,
+  .vp-doc[class*="_api_"] td:nth-child(3) {
+    flex-basis: 100%;
+  }
+}

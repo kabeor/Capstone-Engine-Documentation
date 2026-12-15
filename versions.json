@@ -1,0 +1,17 @@
+{
+  "v5": {
+    "tag": "5.0.9",
+    "path": "",
+    "sha256": "0619da31af08152600af95c481527ef6d756c0a8404fca7544a4fdf6dfc2c0f9"
+  },
+  "v6": {
+    "tag": "6.0.0-Alpha11",
+    "path": "v6/",
+    "sha256": "635bc456097c3cfe69da28bfeb196a5e1d0b7631accb2ddaf7cd00cb587957bb"
+  },
+  "v4": {
+    "tag": "4.0.2",
+    "path": "v4/",
+    "sha256": "7c81d798022f81e7507f1a60d6817f63aa76e489aa4e7055255f21a22f5e526a"
+  }
+}

@@ -22,7 +22,7 @@ class Page(HTMLParser):
 
 
 dist = Path('docs/.vitepress/dist')
-base = '/Capstone-Engine-Documentation/'
+base = '/docs/'
 pages = {base + path.relative_to(dist).as_posix(): Page(path)
          for path in dist.rglob('*.html')}
 if base + 'index.html' not in pages:

@@ -70,24 +70,10 @@ jobs:
           npm ci
           npm run build
           python scripts/check_links.py
-      - uses: actions/upload-pages-artifact@v5
-        if: github.event_name != 'pull_request'
+      - name: Upload the static site for capstone-engine/docs
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && github.repository == 'kabeor/Capstone-Engine-Documentation'
+        uses: actions/upload-artifact@v7
         with:
+          name: capstone-docs
           path: docs/.vitepress/dist
-
-  deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && github.repository == 'kabeor/Capstone-Engine-Documentation'
-    needs: [check, build]
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    concurrency:
-      group: github-pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+          if-no-files-found: error

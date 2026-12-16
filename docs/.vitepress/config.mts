@@ -4,7 +4,7 @@ import { defineConfig, type DefaultTheme } from 'vitepress'
 const repo = 'https://github.com/kabeor/Capstone-Engine-Documentation'
 const versions = JSON.parse(readFileSync('versions.json', 'utf8'))
 const current = process.env.DOCS_VERSION ?? 'v5'
-const root = '/Capstone-Engine-Documentation/'
+const root = '/docs/'
 const { tag: version, path } = versions[current]
 const base = root + path
 function navigation(zh: boolean): DefaultTheme.Config {

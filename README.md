@@ -2,6 +2,8 @@
 
 This repository contains the English and Simplified Chinese guides, Python binding documentation and C API reference for [Capstone](https://github.com/capstone-engine/capstone).
 
+[Read in English](https://www.capstone-engine.org/docs/) · [阅读中文文档](https://www.capstone-engine.org/docs/zh/)
+
 [English source](docs/index.md) · [简体中文源码](docs/zh/index.md) · [Python bindings](docs/guide/python.md) · [Python 绑定](docs/zh/guide/python.md) · [4.0.2 中文文档存档](Capstone-Engine%20Documentation.md)
 
 ## Preview the site
@@ -13,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-The default site serves the stable release at `/Capstone-Engine-Documentation/`. The Alpha and legacy editions use `v6/` and `v4/` under that path. Each edition has its own search index, source links and Python requirements file. The version menu keeps the current article, language and any heading shared by the target edition. If that heading is absent, the page opens at the top.
+The default site serves the stable release at `/docs/`. The Alpha and legacy editions use `v6/` and `v4/` under that path. Each edition has its own search index, source links and Python requirements file. The version menu keeps the current article, language and any heading shared by the target edition. If that heading is absent, the page opens at the top.
 
 Run `npm run dev -- v6` or `npm run dev -- v4` to edit one of the other editions. The development server serves one edition at a time, so the version menu is disabled. Use `npm run build` followed by `npm run preview` to test the version menu.
 
@@ -57,6 +59,8 @@ The site builder writes the filtered Markdown to `build/<edition>/docs/`. Edit t
 
 ## GitHub Pages
 
-In the repository's **Settings → Pages**, choose **GitHub Actions** as the source. The [workflow](.github/workflows/docs.yml) checks pull requests and deploys successful builds from `master` to [GitHub Pages](https://kabeor.github.io/Capstone-Engine-Documentation/). The Chinese edition uses [the `/zh/` path](https://kabeor.github.io/Capstone-Engine-Documentation/zh/).
+Edit the source in this repository. The [Documentation workflow](.github/workflows/docs.yml) checks all three releases and builds the site. On `master`, it uploads the static files as the `capstone-docs` artifact.
+
+[capstone-engine/docs](https://github.com/capstone-engine/docs) publishes the latest successful build to [www.capstone-engine.org/docs/](https://www.capstone-engine.org/docs/). Its [publishing workflow](https://github.com/capstone-engine/docs/actions/workflows/publish.yml) checks for changes every 30 minutes and can also be run manually. Keep Pages disabled on this source repository.
 
 The original 4.0.2 document and screenshots remain at their existing paths so archived links still work.

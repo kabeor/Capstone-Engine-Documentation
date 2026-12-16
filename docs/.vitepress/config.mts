@@ -73,7 +73,11 @@ function navigation(zh: boolean): DefaultTheme.Config {
 export default defineConfig({
   base,
   title: 'Capstone',
-  head: [['link', { rel: 'icon', href: base + 'favicon.svg' }]],
+  head: [16, 24, 32, 48, 64, 96, 128, 256, 512].map(size => {
+    const sizes = `${size}x${size}`
+    const href = `https://www.capstone-engine.org/${sizes}.png`
+    return ['link', { rel: 'icon', type: 'image/png', sizes, href }]
+  }),
   description: 'Disassemble machine code with Capstone.',
   markdown: {
     config(md) {

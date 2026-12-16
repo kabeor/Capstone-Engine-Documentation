@@ -60,6 +60,7 @@ function prepare(key, clean = false) {
 
   if (clean) {
     const pip = versions[key].tag.replace('-Alpha', 'a')
+    mkdirSync(dir + '/docs/public', { recursive: true })
     writeFileSync(dir + '/docs/public/requirements.txt',
       (key === 'v4' ? 'setuptools<81\n' : '') + 'capstone==' + pip + '\n')
   }

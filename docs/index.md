@@ -6,7 +6,7 @@ Capstone decodes machine code into assembly instructions. You supply the bytes, 
 [Release notes](https://github.com/capstone-engine/capstone/releases/tag/@capstone-tag@)
 <!-- endversions -->
 <!-- versions: v6 -->
-This guide covers an Alpha release. The API may change before the stable release. See the [release notes](https://github.com/capstone-engine/capstone/releases/tag/@capstone-tag@).
+This guide covers a prerelease of Capstone. The API may change before the stable release. See the [release notes](https://github.com/capstone-engine/capstone/releases/tag/@capstone-tag@).
 <!-- endversions -->
 
 ## Decode two instructions {#decode}

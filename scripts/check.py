@@ -80,7 +80,7 @@ def pages(root):
 
 parser = argparse.ArgumentParser()
 parser.add_argument("prefix", type=Path, help="Capstone installation prefix")
-versions = json.loads(Path('versions.json').read_text())
+versions = json.loads(subprocess.check_output(['node', 'scripts/site.mjs', 'versions']))
 parser.add_argument('edition', choices=versions, nargs='?', default='v5')
 args = parser.parse_args()
 prefix = args.prefix.resolve()
@@ -95,11 +95,11 @@ if not expected:
     sys.exit("No public declarations found in capstone.h")
 
 docs = stage / "docs"
-version = versions[args.edition]['tag']
+entry = versions[args.edition]
 numbers = [re.search(rf'^#define {key}\s+(\d+)', header, re.M)[1]
            for key in ('CS_API_MAJOR', 'CS_API_MINOR', 'CS_VERSION_EXTRA')]
-compare("Header version", version.split('-')[0], '.'.join(numbers))
-compare("Python package", version.replace('-Alpha', 'a'), package_version('capstone'))
+compare("Header version", entry['headerVersion'], '.'.join(numbers))
+compare("Python package", entry['pythonVersion'], package_version('capstone'))
 for page in docs.rglob('*.md'):
     text = page.read_text()
     if any(v["tag"] in text for v in versions.values()):

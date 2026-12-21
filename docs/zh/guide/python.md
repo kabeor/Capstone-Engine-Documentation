@@ -33,7 +33,7 @@ python -c "from importlib.metadata import version; print(version('capstone'))"
 第二条命令读取安装包的元数据，结果应与页面顶部的版本号一致。`capstone.__version__` 可能滞后于安装包。两者不一致时，可以[核对实际加载的模块和原生库](../python/errors.md#versions)。
 <!-- endversions -->
 <!-- versions: v6 -->
-Python 用 `a` 加序号表示 Alpha 版。请将序号与顶部版本菜单中的 Alpha 后缀核对。如果安装包和原生库版本不一致，可以[检查 Python 实际加载的模块和库](../python/errors.md#versions)。
+第二条命令显示已安装的包版本。Python 会缩写预发布版的后缀，请直接与 `requirements.txt` 中 `capstone==` 后面的版本号核对。如果安装包和原生库版本不一致，可以[检查 Python 实际加载的模块和库](../python/errors.md#versions)。
 <!-- endversions -->
 
 ## 解码字节串 {#decode}

@@ -3,6 +3,14 @@ import { dirname, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 
 const versions = JSON.parse(readFileSync('versions.json', 'utf8'))
+const pythonSuffix = { alpha: 'a', beta: 'b', rc: 'rc' }
+for (const entry of Object.values(versions)) {
+  const version = entry.tag.replace(/^v(?=\d)/i, '')
+  entry.headerVersion = version.split('-')[0]
+  entry.pythonVersion = version.replace(/-(alpha|beta|rc)(\d+)$/i,
+    (_, stage, number) => pythonSuffix[stage.toLowerCase()] + number)
+}
+
 const [command, requested, ...args] = process.argv.slice(2)
 const dist = resolve('docs/.vitepress/dist')
 const defaultKey = Object.keys(versions).find(key => !versions[key].path)
@@ -59,10 +67,9 @@ function prepare(key, clean = false) {
   staged = new Set(files.keys())
 
   if (clean) {
-    const pip = versions[key].tag.replace('-Alpha', 'a')
     mkdirSync(dir + '/docs/public', { recursive: true })
     writeFileSync(dir + '/docs/public/requirements.txt',
-      (key === 'v4' ? 'setuptools<81\n' : '') + 'capstone==' + pip + '\n')
+      (key === 'v4' ? 'setuptools<81\n' : '') + 'capstone==' + versions[key].pythonVersion + '\n')
   }
   return dir + '/docs'
 }
@@ -76,7 +83,9 @@ function run(key, options) {
   if (result.status !== 0) process.exit(result.status ?? 1)
 }
 
-if (command === 'build') {
+if (command === 'versions') {
+  console.log(JSON.stringify(versions, null, 2))
+} else if (command === 'build') {
   // The root build clears dist, so build it before the nested sites.
   for (const key of [defaultKey, ...Object.keys(versions).filter(k => k !== defaultKey)]) {
     run(key, ['--outDir', resolve(dist, versions[key].path)])

@@ -33,7 +33,7 @@ python -c "from importlib.metadata import version; print(version('capstone'))"
 The second command reads the installed distribution metadata. Its output should match the release shown in the navigation bar. The binding’s `capstone.__version__` can lag behind the package. If the two disagree, [check which module and native library Python loaded](../python/errors.md#versions).
 <!-- endversions -->
 <!-- versions: v6 -->
-Python uses `a` followed by a number for an Alpha release. Compare that number with the Alpha suffix in the navigation bar. If the package and native library disagree, [check what Python loaded](../python/errors.md#versions).
+The second command prints the installed package version. Python abbreviates prerelease suffixes, so compare the output with the version after `capstone==` in `requirements.txt`. If the package and native library disagree, [check what Python loaded](../python/errors.md#versions).
 <!-- endversions -->
 
 ## Decode a byte string {#decode}

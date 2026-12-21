@@ -151,7 +151,7 @@ cstool x64 "55 48 89 e5" 1000
 The first line of `cstool -v` should match the release shown in the navigation bar. The `x64` example prints two instructions.
 <!-- endversions -->
 <!-- versions: v6 -->
-`cstool -v` prints the numeric version without the Alpha suffix. To identify the exact build, check the source archive tag. The `x64` example prints two instructions.
+`cstool -v` omits the prerelease suffix. Check the tag of the source archive to identify the exact build. The `x64` example prints two instructions.
 <!-- endversions -->
 
 ```text

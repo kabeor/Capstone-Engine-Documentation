@@ -34,11 +34,12 @@ jobs:
           digest=$(jq -r --arg key "$EDITION" '.[$key].sha256' versions.json)
           curl -fsSL --retry 3 "https://codeload.github.com/capstone-engine/capstone/tar.gz/refs/tags/$version" -o capstone.tar.gz
           echo "$digest  capstone.tar.gz" | sha256sum -c -
-          tar -xzf capstone.tar.gz
+          mkdir capstone-src
+          tar -xzf capstone.tar.gz -C capstone-src --strip-components=1
           if [ "$EDITION" = v4 ]; then
             python -m pip install "cmake>=3.21,<4"
           fi
-          cmake -S "capstone-$version" -B build-core -DCMAKE_BUILD_TYPE=Release \
+          cmake -S capstone-src -B build-core -DCMAKE_BUILD_TYPE=Release \
             -DCAPSTONE_BUILD_TESTS=OFF -DCAPSTONE_BUILD_LEGACY_TESTS=OFF \
             -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/capstone"
           cmake --build build-core --parallel 4

@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-The default site serves the stable release at `/docs/`. The Alpha and legacy editions use `v6/` and `v4/` under that path. Each edition has its own search index, source links and Python requirements file. The version menu keeps the current article, language and any heading shared by the target edition. If that heading is absent, the page opens at the top.
+The default site serves the stable release at `/docs/`. The prerelease and legacy editions use `v6/` and `v4/` under that path. Each edition has its own search index, source links and Python requirements file. The version menu keeps the current article, language and any heading shared by the target edition. If that heading is absent, the page opens at the top.
 
 Run `npm run dev -- v6` or `npm run dev -- v4` to edit one of the other editions. The development server serves one edition at a time, so the version menu is disabled. Use `npm run build` followed by `npm run preview` to test the version menu.
 
@@ -45,7 +45,7 @@ The checks compare the examples with their published output and both API referen
 
 ## Updating Capstone
 
-Edit the tag and the SHA-256 of the GitHub source tarball in [versions.json](versions.json). The build derives the navigation label, `@capstone-tag@` links and pip pin from the tag. CI builds and checks each release separately.
+Update the tag and SHA-256 in [versions.json](versions.json). Use the source archive that CI downloads from `https://codeload.github.com/capstone-engine/capstone/tar.gz/refs/tags/<tag>`. The build uses the tag in the navigation bar and expands `@capstone-tag@` in source links. Run `node scripts/site.mjs versions` to check the Python package version derived from each tag. CI builds and checks each release separately.
 
 Write shared text once in `docs/`. For differences, wrap complete lines in a version block in both languages. Keep blocks separate and do not nest them.
 

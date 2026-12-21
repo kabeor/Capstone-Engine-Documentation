@@ -6,7 +6,7 @@ Capstone 是一个反汇编引擎。传入机器码，指定架构、模式和�
 [发行说明](https://github.com/capstone-engine/capstone/releases/tag/@capstone-tag@)
 <!-- endversions -->
 <!-- versions: v6 -->
-此处介绍的是 Alpha 版，正式发布前接口仍可能调整。具体改动见[发行说明](https://github.com/capstone-engine/capstone/releases/tag/@capstone-tag@)。
+本指南适用于 Capstone 预发布版。正式发布前，接口仍可能调整。具体改动见[发行说明](https://github.com/capstone-engine/capstone/releases/tag/@capstone-tag@)。
 <!-- endversions -->
 
 ## 解码两条指令 {#decode}
